@@ -1,0 +1,112 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+.venv
+venv/
+ENV/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# PyCharm
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Thumbnails
+*.Thumbs.db
+
+# PPO Training Files
+ppo/models/
+ppo/logs/
+ppo/tensorboard/
+*.zip
+*.pt
+*.pth
+*.ckpt
+
+# MuJoCo
+*.log
+mujoco_log.txt
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+temp.txt
+
+# Data files
+*.csv
+*.dat
+*.pkl
+*.pickle
+
+# Video/Image outputs
+*.mp4
+*.avi
+*.png
+*.jpg
+*.jpeg
+*.gif
+videos/
+screenshots/
+
+# Compiled files
+*.pyc
+*.pyo
+*.pyd
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Documentation
+docs/_build/
+site/
+
+# Environment variables
+.env
+.env.local
+
+# Large files
+*.STL
+!simple_little_white/meshes/*.STL

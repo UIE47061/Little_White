@@ -1,0 +1,172 @@
+<mujoco model="simple_little_white">
+  <compiler angle="radian" meshdir="../meshes/" />
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL" />
+    <mesh name="fl_hip" file="fl_hip.STL" />
+    <mesh name="fl_thigh" file="fl_thigh.STL" />
+    <mesh name="fl_shin" file="fl_shin.STL" />
+    <mesh name="fr_hip" file="fr_hip.STL" />
+    <mesh name="fr_thigh" file="fr_thigh.STL" />
+    <mesh name="fr_shin" file="fr_shin.STL" />
+    <mesh name="bl_hip" file="bl_hip.STL" />
+    <mesh name="bl_thigh" file="bl_thigh.STL" />
+    <mesh name="bl_shin" file="bl_shin.STL" />
+    <mesh name="br_hip" file="br_hip.STL" />
+    <mesh name="br_thigh" file="br_thigh.STL" />
+    <mesh name="br_shin" file="br_shin.STL" />
+  </asset>
+
+  <default>
+    <joint damping="1.0" armature="0.01" />
+    <geom condim="3" friction="0.8 0.02 0.01" margin="0.001" />
+    <position kp="40" kv="3" forcelimited="true" forcerange="-30 30" />
+  </default>
+
+  <worldbody>
+
+    <!-- Base Link -->
+    <body name="base_link" pos="0 0 0.5">
+      <freejoint />
+      <inertial pos="-0.058 0 0" mass="2.0" diaginertia="0.0023 0.0073 0.0093" />
+
+      <!-- 【視覺】Base Link 需要轉 90 度 (1.57) 才能配合修正後的物理身體 -->
+      <geom type="mesh" mesh="base_link" group="1" density="0" contype="0" conaffinity="0" euler="1.57 0 0" rgba="1 1 1 1" />
+      
+      <!-- 【碰撞】Group 0 -->
+      <geom size="0.125 0.031 0.0825" pos="-0.0585 0 -0.0005" type="box" rgba="0.97 0.96 0.93 0.5" quat="0.707107 -0.707107 0 0" group="0" />
+
+      <!-- FL Leg -->
+      <body name="fl_hip" pos="0.040348 0.050963 -0.0010427" quat="0.999997 -0.00214819 0.00107395 2.30729e-06">
+        <inertial pos="0.057 -0.013 0" quat="0.5 0.5 0.5 0.5" mass="0.3" diaginertia="7.1e-05 7.1e-05 6.7e-05" />
+        <joint name="fl_hip_joint" pos="0 0 0" axis="-1 0 0" range="-1.5 1.5" />
+        <!-- 視覺 -->
+        <geom type="mesh" mesh="fl_hip" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+        <!-- 碰撞 -->
+        <geom size="0.032 0.045" pos="0.06 0.002 0" quat="0.707388 0.706825 0 0" type="cylinder" rgba="0.97 0.96 0.93 0.5" group="0" />
+        
+        <body name="fl_thigh" pos="0.058985 0.036834 0">
+          <inertial pos="-0.004 0.008 -0.038" quat="0.707107 0 0 0.707107" mass="0.7" diaginertia="0.00078 0.00077 9e-05" />
+          <joint name="fl_thigh_joint" pos="0 0 0" axis="0 -0.999998 -0.002" range="-3.14 3.14" />
+          <!-- 視覺 -->
+          <geom type="mesh" mesh="fl_thigh" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+          <!-- 碰撞 -->
+          <geom size="0.025 0.0125 0.1" pos="-0.015 0.0235 -0.07" quat="0.995004 0 0.0998334 0" type="box" rgba="0.97 0.96 0.93 0.5" group="0" />
+          
+          <body name="fl_shin" pos="-0.0012957 0.029934 -0.19468" quat="0.999998 0.002 -0.000999998 2e-06">
+            <inertial pos="0.013 -0.007 -0.093" mass="0.05" diaginertia="0.0003 0.0003 1.2e-05" />
+            <joint name="fl_shin_joint" pos="0 0 0" axis="0 -0.999998 0.002" range="0.8 2.75" />
+            <!-- 視覺 -->
+            <geom type="mesh" mesh="fl_shin" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+            <!-- 碰撞 (方塊 + 球) -->
+            <geom size="0.0125 0.01 0.075" pos="0.015 -0.008 -0.08" quat="0.995004 0 -0.0998334 0" type="box" rgba="0.97 0.96 0.93 0.5" group="0" />
+            <geom size="0.02" pos="0.01 -0.008 -0.188" rgba="0.97 0.96 0.93 0.5" type="sphere" group="0" />
+          </body>
+        </body>
+      </body>
+
+      <!-- FR Leg -->
+      <body name="fr_hip" pos="0.040349 -0.051037 -0.00082361" quat="0.999997 -0.00214819 0.00107395 2.30729e-06">
+        <inertial pos="0.057 0.013 0" quat="0.5 0.5 0.5 0.5" mass="0.3" diaginertia="7.1e-05 7.1e-05 6.7e-05" />
+        <joint name="fr_hip_joint" pos="0 0 0" axis="1 0 0" range="-1.5 1.5" />
+        <!-- 視覺 -->
+        <geom type="mesh" mesh="fr_hip" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+        <!-- 碰撞 -->
+        <geom size="0.032 0.045" pos="0.06 -0.002 0" quat="0.707388 0.706825 0 0" type="cylinder" rgba="0.97 0.96 0.93 0.5" group="0" />
+        
+        <body name="fr_thigh" pos="0.058985 -0.036834 -0.00015324">
+          <inertial pos="-0.004 -0.008 -0.038" quat="0.707107 0 0 0.707107" mass="0.7" diaginertia="0.00078 0.00077 9e-05" />
+          <joint name="fr_thigh_joint" pos="0 0 0" axis="0 -0.999998 -0.002" range="-3.14 3.14" />
+          <!-- 視覺 -->
+          <geom type="mesh" mesh="fr_thigh" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+          <!-- 碰撞 -->
+          <geom size="0.025 0.0125 0.1" pos="-0.015 -0.0235 -0.07" quat="0.995004 0 0.0998334 0" type="box" rgba="0.97 0.96 0.93 0.5" group="0" />
+          
+          <body name="fr_shin" pos="-0.0012957 -0.029097 -0.19481" quat="0.999998 0.002 0 0">
+            <inertial pos="0.013 0.006 -0.093" mass="0.05" diaginertia="0.0003 0.0003 1.2e-05" />
+            <joint name="fr_shin_joint" pos="0 0 0" axis="0 -0.999998 0.002" range="0.8 2.75" />
+            <!-- 視覺 -->
+            <geom type="mesh" mesh="fr_shin" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+            <!-- 碰撞 -->
+            <geom size="0.0125 0.01 0.075" pos="0.015 0.008 -0.08" quat="0.995004 0 -0.0998334 0" type="box" rgba="0.97 0.96 0.93 0.5" group="0" />
+            <geom size="0.02" pos="0.01 0.008 -0.188" rgba="0.97 0.96 0.93 0.5" type="sphere" group="0" />
+          </body>
+        </body>
+      </body>
+
+      <!-- BL Leg -->
+      <body name="bl_hip" pos="-0.15965 0.050963 -0.00061311" quat="0.999997 -0.00214819 0.00107395 2.30729e-06">
+        <inertial pos="-0.057 -0.013 0" quat="0.5 0.5 0.5 0.5" mass="0.3" diaginertia="7.1e-05 7.1e-05 6.7e-05" />
+        <joint name="bl_hip_joint" pos="0 0 0" axis="-1 0 0" range="-1.5 1.5" />
+        <!-- 視覺 -->
+        <geom type="mesh" mesh="bl_hip" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+        <!-- 碰撞 -->
+        <geom size="0.032 0.045" pos="-0.06 0.002 0" quat="0.707388 0.706825 0 0" type="cylinder" rgba="0.97 0.96 0.93 0.5" group="0" />
+        
+        <body name="bl_thigh" pos="-0.059015 0.036834 0">
+          <inertial pos="-0.004 0.008 -0.038" quat="0.707107 0 0 0.707107" mass="0.7" diaginertia="0.00078 0.00077 9e-05" />
+          <joint name="bl_thigh_joint" pos="0 0 0" axis="0 -0.999998 -0.002" range="-3.14 3.14" />
+          <!-- 視覺 -->
+          <geom type="mesh" mesh="bl_thigh" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+          <!-- 碰撞 -->
+          <geom size="0.025 0.0125 0.1" pos="-0.015 0.0235 -0.07" quat="0.995004 0 0.0998334 0" type="box" rgba="0.97 0.96 0.93 0.5" group="0" />
+          
+          <body name="bl_shin" pos="-0.0012957 0.029934 -0.19468">
+            <inertial pos="0.013 -0.006 -0.093" mass="0.05" diaginertia="0.0003 0.0003 1.2e-05" />
+            <joint name="bl_shin_joint" pos="0 0 0" axis="0 -0.999998 -0.002" range="0.8 2.75" />
+            <!-- 視覺 -->
+            <geom type="mesh" mesh="bl_shin" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+            <!-- 碰撞 -->
+            <geom size="0.0125 0.01 0.075" pos="0.015 -0.008 -0.08" quat="0.995004 0 -0.0998334 0" type="box" rgba="0.97 0.96 0.93 0.5" group="0" />
+            <geom size="0.02" pos="0.01 -0.008 -0.188" rgba="0.97 0.96 0.93 0.5" type="sphere" group="0" />
+          </body>
+        </body>
+      </body>
+
+      <!-- BR Leg -->
+      <body name="br_hip" pos="-0.15965 -0.051037 -0.00039403" quat="0.999997 -0.00214819 0.00107395 2.30729e-06">
+        <inertial pos="-0.057 0.013 0" quat="0.5 0.5 0.5 0.5" mass="0.3" diaginertia="7.1e-05 7.1e-05 6.7e-05" />
+        <joint name="br_hip_joint" pos="0 0 0" axis="1 0 0" range="-1.5 1.5" />
+        <!-- 視覺 -->
+        <geom type="mesh" mesh="br_hip" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+        <!-- 碰撞 -->
+        <geom size="0.032 0.045" pos="-0.06 -0.002 0" quat="0.707388 0.706825 0 0" type="cylinder" rgba="0.97 0.96 0.93 0.5" group="0" />
+        
+        <body name="br_thigh" pos="-0.059015 -0.036834 -0.00015324">
+          <inertial pos="-0.004 -0.008 -0.038" quat="0.707107 0 0 0.707107" mass="0.7" diaginertia="0.00078 0.00077 9e-05" />
+          <joint name="br_thigh_joint" pos="0 0 0" axis="0 -0.999998 -0.002" range="-3.14 3.14" />
+          <!-- 視覺 -->
+          <geom type="mesh" mesh="br_thigh" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+          <!-- 碰撞 -->
+          <geom size="0.025 0.0125 0.1" pos="-0.015 -0.0235 -0.07" quat="0.995004 0 0.0998334 0" type="box" rgba="0.97 0.96 0.93 0.5" group="0" />
+          
+          <body name="br_shin" pos="-0.0012957 -0.029097 -0.19481">
+            <inertial pos="0.013 0.007 -0.093" mass="0.05" diaginertia="0.0003 0.0003 1.2e-05" />
+            <joint name="br_shin_joint" pos="0 0 0" axis="0 -0.999998 -0.002" range="0.8 2.75" />
+            <!-- 視覺 -->
+            <geom type="mesh" mesh="br_shin" group="1" density="0" contype="0" conaffinity="0" rgba="1 1 1 1" />
+            <!-- 碰撞 -->
+            <geom size="0.0125 0.01 0.075" pos="0.015 0.008 -0.08" quat="0.995004 0 -0.0998334 0" type="box" rgba="0.97 0.96 0.93 0.5" group="0" />
+            <geom size="0.02" pos="0.01 0.008 -0.188" rgba="0.97 0.96 0.93 0.5" type="sphere" group="0" />
+          </body>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="fl_hip" joint="fl_hip_joint" ctrlrange="-1.5 1.5" />
+    <position name="fl_thigh" joint="fl_thigh_joint" ctrlrange="-3.14 3.14" />
+    <position name="fl_shin" joint="fl_shin_joint" ctrlrange="0.8 2.75" />
+    <position name="fr_hip" joint="fr_hip_joint" ctrlrange="-1.5 1.5" />
+    <position name="fr_thigh" joint="fr_thigh_joint" ctrlrange="-3.14 3.14" />
+    <position name="fr_shin" joint="fr_shin_joint" ctrlrange="0.8 2.75" />
+    <position name="bl_hip" joint="bl_hip_joint" ctrlrange="-1.5 1.5" />
+    <position name="bl_thigh" joint="bl_thigh_joint" ctrlrange="-3.14 3.14" />
+    <position name="bl_shin" joint="bl_shin_joint" ctrlrange="0.8 2.75" />
+    <position name="br_hip" joint="br_hip_joint" ctrlrange="-1.5 1.5" />
+    <position name="br_thigh" joint="br_thigh_joint" ctrlrange="-3.14 3.14" />
+    <position name="br_shin" joint="br_shin_joint" ctrlrange="0.8 2.75" />
+  </actuator>
+</mujoco>

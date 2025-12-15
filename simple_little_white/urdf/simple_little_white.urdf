@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="simple_little_white">
+
+  <!-- ==================== BASE LINK ==================== -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.058 0 0" rpy="0 0 0" />
+      <mass value="2.0" />
+      <inertia ixx="0.0023" ixy="0" ixz="0" iyy="0.0073" iyz="0" izz="0.0093" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.97 0.96 0.93 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0585 0.0005 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.25 0.062 0.165" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ==================== FL Leg (左前 - 基準) ==================== -->
+  <link name="fl_hip">
+    <inertial>
+      <origin xyz="0.057 -0.013 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="6.7e-05" ixy="0" ixz="0" iyy="7.1e-05" iyz="0" izz="7.1e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/fl_hip.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.06 0.002 0" rpy="1.57 0 0" />
+      <geometry>
+        <cylinder length="0.09" radius="0.032" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="fl_hip_joint" type="revolute">
+    <origin xyz="0.040348 0.0010427 0.050963" rpy="1.5665 0 0.0021479" />
+    <parent link="base_link" />
+    <child link="fl_hip" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.5" upper="1.5" effort="10" velocity="30" />
+  </joint>
+
+  <link name="fl_thigh">
+    <inertial>
+      <origin xyz="-0.004 0.008 -0.038" rpy="0 0 0" />
+      <mass value="0.7" />
+      <inertia ixx="0.00077" ixy="0" ixz="0" iyy="0.00078" iyz="0" izz="9.0e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/fl_thigh.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.015 0.0235 -0.07" rpy="0 0.2 0" />
+      <geometry>
+        <box size="0.05 0.025 0.2" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="fl_thigh_joint" type="revolute">
+    <origin xyz="0.058985 0.036834 0" rpy="0 0 0" />
+    <parent link="fl_hip" />
+    <child link="fl_thigh" />
+    <axis xyz="0 -1 -0.002" />
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="30" />
+  </joint>
+
+  <link name="fl_shin">
+    <inertial>
+      <origin xyz="0.013 -0.007 -0.093" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="1.2e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/fl_shin.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.015 -0.008 -0.08" rpy="0 -0.2 0" />
+      <geometry>
+        <box size="0.025 0.02 0.15" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.01 -0.008 -0.188" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="fl_shin_joint" type="revolute">
+    <origin xyz="-0.0012957 0.029934 -0.19468" rpy="0.004 -0.002 0" />
+    <parent link="fl_thigh" />
+    <child link="fl_shin" />
+    <axis xyz="0 -1 0.002" />
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="30" />
+  </joint>
+
+
+  <!-- ==================== FR Leg (右前 - Y軸變號) ==================== -->
+  <link name="fr_hip">
+    <inertial>
+      <origin xyz="0.057 0.013 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="6.7e-05" ixy="0" ixz="0" iyy="7.1e-05" iyz="0" izz="7.1e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/fr_hip.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <!-- Hip Y軸變號: 0.002 -> -0.002 -->
+    <collision>
+      <origin xyz="0.06 -0.002 0" rpy="1.57 0 0" />
+      <geometry>
+        <cylinder length="0.09" radius="0.032" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="fr_hip_joint" type="revolute">
+    <origin xyz="0.040349 0.00082361 -0.051037" rpy="1.5665 0 0.0021479" />
+    <parent link="base_link" />
+    <child link="fr_hip" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.5" upper="1.5" effort="10" velocity="30" />
+  </joint>
+
+  <link name="fr_thigh">
+    <inertial>
+      <origin xyz="-0.004 -0.008 -0.038" rpy="0 0 0" />
+      <mass value="0.7" />
+      <inertia ixx="0.00077" ixy="0" ixz="0" iyy="0.00078" iyz="0" izz="9.0e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/fr_thigh.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <!-- Thigh Y軸變號: 0.0235 -> -0.0235 -->
+    <collision>
+      <origin xyz="-0.015 -0.0235 -0.07" rpy="0 0.2 0" />
+      <geometry>
+        <box size="0.05 0.025 0.2" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="fr_thigh_joint" type="revolute">
+    <origin xyz="0.058985 -0.036834 -0.00015324" rpy="0 0 0" />
+    <parent link="fr_hip" />
+    <child link="fr_thigh" />
+    <axis xyz="0 -1 -0.002" />
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="30" />
+  </joint>
+
+  <link name="fr_shin">
+    <inertial>
+      <origin xyz="0.013 0.006 -0.093" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="1.2e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/fr_shin.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <!-- Shin Y軸變號: -0.008 -> 0.008 -->
+    <collision>
+      <origin xyz="0.015 0.008 -0.08" rpy="0 -0.2 0" />
+      <geometry>
+        <box size="0.025 0.02 0.15" />
+      </geometry>
+    </collision>
+    <!-- Foot Y軸變號 -->
+    <collision>
+      <origin xyz="0.01 0.008 -0.188" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="fr_shin_joint" type="revolute">
+    <origin xyz="-0.0012957 -0.029097 -0.19481" rpy="0.004 0 0" />
+    <parent link="fr_thigh" />
+    <child link="fr_shin" />
+    <axis xyz="0 -1 0.002" />
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="30" />
+  </joint>
+
+
+  <!-- ==================== BL Leg (左後 - Hip X軸變號) ==================== -->
+  <link name="bl_hip">
+    <inertial>
+      <origin xyz="-0.057 -0.013 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="6.7e-05" ixy="0" ixz="0" iyy="7.1e-05" iyz="0" izz="7.1e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/bl_hip.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <!-- Hip X軸變號: 0.06 -> -0.06 -->
+    <collision>
+      <origin xyz="-0.06 0.002 0" rpy="1.57 0 0" />
+      <geometry>
+        <cylinder length="0.09" radius="0.032" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="bl_hip_joint" type="revolute">
+    <origin xyz="-0.15965 0.00061311 0.050963" rpy="1.5665 0 0.0021479" />
+    <parent link="base_link" />
+    <child link="bl_hip" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.5" upper="1.5" effort="10" velocity="30" />
+  </joint>
+
+  <link name="bl_thigh">
+    <inertial>
+      <origin xyz="-0.004 0.008 -0.038" rpy="0 0 0" />
+      <mass value="0.7" />
+      <inertia ixx="0.00077" ixy="0" ixz="0" iyy="0.00078" iyz="0" izz="9.0e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/bl_thigh.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <!-- Thigh 與 FL 相同 (左側一致) -->
+    <collision>
+      <origin xyz="-0.015 0.0235 -0.07" rpy="0 0.2 0" />
+      <geometry>
+        <box size="0.05 0.025 0.2" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="bl_thigh_joint" type="revolute">
+    <origin xyz="-0.059015 0.036834 0" rpy="0 0 0" />
+    <parent link="bl_hip" />
+    <child link="bl_thigh" />
+    <axis xyz="0 -1 -0.002" />
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="30" />
+  </joint>
+
+  <link name="bl_shin">
+    <inertial>
+      <origin xyz="0.013 -0.006 -0.093" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="1.2e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/bl_shin.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <!-- Shin 與 FL 相同 (左側一致) -->
+    <collision>
+      <origin xyz="0.015 -0.008 -0.08" rpy="0 -0.2 0" />
+      <geometry>
+        <box size="0.025 0.02 0.15" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.01 -0.008 -0.188" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="bl_shin_joint" type="revolute">
+    <origin xyz="-0.0012957 0.029934 -0.19468" rpy="0 0 0" />
+    <parent link="bl_thigh" />
+    <child link="bl_shin" />
+    <axis xyz="0 -1 -0.002" />
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="30" />
+  </joint>
+
+
+  <!-- ==================== BR Leg (右後 - Hip X變號 + 右側Y變號) ==================== -->
+  <link name="br_hip">
+    <inertial>
+      <origin xyz="-0.057 0.013 0" rpy="0 0 0" />
+      <mass value="0.3" />
+      <inertia ixx="6.7e-05" ixy="0" ixz="0" iyy="7.1e-05" iyz="0" izz="7.1e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/br_hip.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <!-- Hip X變號(-0.06), Y變號(-0.002) -->
+    <collision>
+      <origin xyz="-0.06 -0.002 0" rpy="1.57 0 0" />
+      <geometry>
+        <cylinder length="0.09" radius="0.032" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="br_hip_joint" type="revolute">
+    <origin xyz="-0.15965 0.00039403 -0.051037" rpy="1.5665 0 0.0021479" />
+    <parent link="base_link" />
+    <child link="br_hip" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.5" upper="1.5" effort="10" velocity="30" />
+  </joint>
+
+  <link name="br_thigh">
+    <inertial>
+      <origin xyz="-0.004 -0.008 -0.038" rpy="0 0 0" />
+      <mass value="0.7" />
+      <inertia ixx="0.00077" ixy="0" ixz="0" iyy="0.00078" iyz="0" izz="9.0e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/br_thigh.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <!-- Thigh 與 FR 相同 (右側一致) -->
+    <collision>
+      <origin xyz="-0.015 -0.0235 -0.07" rpy="0 0.2 0" />
+      <geometry>
+        <box size="0.05 0.025 0.2" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="br_thigh_joint" type="revolute">
+    <origin xyz="-0.059015 -0.036834 -0.00015324" rpy="0 0 0" />
+    <parent link="br_hip" />
+    <child link="br_thigh" />
+    <axis xyz="0 -1 -0.002" />
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="30" />
+  </joint>
+
+  <link name="br_shin">
+    <inertial>
+      <origin xyz="0.013 0.007 -0.093" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="1.2e-05" />
+    </inertial>
+    <visual>
+      <geometry><mesh filename="../meshes/br_shin.STL" /></geometry>
+      <material name=""><color rgba="0.97 0.96 0.93 1" /></material>
+    </visual>
+    <!-- Shin 與 FR 相同 (右側一致) -->
+    <collision>
+      <origin xyz="0.015 0.008 -0.08" rpy="0 -0.2 0" />
+      <geometry>
+        <box size="0.025 0.02 0.15" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.01 0.008 -0.188" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="br_shin_joint" type="revolute">
+    <origin xyz="-0.0012957 -0.029097 -0.19481" rpy="0 0 0" />
+    <parent link="br_thigh" />
+    <child link="br_shin" />
+    <axis xyz="0 -1 -0.002" />
+    <limit lower="-3.14" upper="3.14" effort="10" velocity="30" />
+  </joint>
+
+</robot>
